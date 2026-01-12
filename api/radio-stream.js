@@ -1,44 +1,48 @@
-const http = require('http');
+export const config = {
+    runtime: 'edge',
+    // Permitir streaming de respuestas
+    supportsResponseStreaming: true,
+};
 
-export default function handler(req, res) {
-    // URL del stream - usando el hostname correcto
+export default async function handler(req) {
     const streamUrl = "http://uk2freenew.listen2myradio.com:10718/;";
 
-    // CORS headers
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET');
-    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-    res.setHeader('Content-Type', 'audio/mpeg');
-    res.setHeader('Connection', 'keep-alive');
-
-    const proxyRequest = http.request(streamUrl, {
-        method: 'GET',
-        headers: {
-            'User-Agent': 'VLC/3.0.18 LibVLC/3.0.18',
-            'Accept': '*/*',
-            'Icy-MetaData': '0',
-        }
-    }, (proxyResponse) => {
-        res.writeHead(200, {
-            'Content-Type': 'audio/mpeg',
-            'Cache-Control': 'no-cache',
-            'Connection': 'keep-alive',
-            'Transfer-Encoding': 'chunked'
+    try {
+        const response = await fetch(streamUrl, {
+            headers: {
+                'User-Agent': 'VLC/3.0.18 LibVLC/3.0.18',
+                'Accept': '*/*',
+                'Icy-MetaData': '0',
+            },
         });
 
-        proxyResponse.pipe(res);
-    });
-
-    proxyRequest.on('error', (e) => {
-        console.error("Proxy Error:", e.message);
-        if (!res.headersSent) {
-            res.status(500).send("Stream Error: " + e.message);
+        if (!response.ok) {
+            return new Response(JSON.stringify({ error: 'Stream unavailable', status: response.status }), {
+                status: 502,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Access-Control-Allow-Origin': '*'
+                }
+            });
         }
-    });
 
-    req.on('close', () => {
-        proxyRequest.destroy();
-    });
-
-    proxyRequest.end();
+        // Retransmitir el stream
+        return new Response(response.body, {
+            status: 200,
+            headers: {
+                'Content-Type': 'audio/mpeg',
+                'Cache-Control': 'no-cache, no-store, must-revalidate',
+                'Access-Control-Allow-Origin': '*',
+                'Connection': 'keep-alive',
+            },
+        });
+    } catch (error) {
+        return new Response(JSON.stringify({ error: 'Connection failed', message: error.message }), {
+            status: 500,
+            headers: {
+                'Content-Type': 'application/json',
+                'Access-Control-Allow-Origin': '*'
+            }
+        });
+    }
 }
