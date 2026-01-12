@@ -2,12 +2,9 @@ import { useState, useRef, useEffect } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import CardPlayer from './components/CardPlayer';
 
-const BASE_URL = "http://uk2freenew.listen2myradio.com:10718";
-const STREAM_URL_BASE = "http://88.150.230.110:10718/stream";
+// URLs locales que funcionan tanto en desarrollo (Vite proxy) como producción (Vercel rewrites)
 const PROXY_URL = "/api/radio-stream";
 const STATS_URL = "/api/metadata";
-const LEGENDARY_URL = "https://uk2freenew.listen2myradio.com/live.mp3?typeportmount=s2_10718_stream_78";
-const CODETABS_METADATA_URL = "https://api.codetabs.com/v1/proxy?quest=http://88.150.230.110:10718/7.html";
 
 function RadioApp() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -90,23 +87,17 @@ function RadioApp() {
 
       try {
         const timeoutId = setTimeout(() => controller.abort(), 8000);
-        // V33: Usamos Codetabs como proxy externo que no está bloqueado
-        const res = await fetch(`${CODETABS_METADATA_URL}&t=${Date.now()}`, { signal: controller.signal });
+        // Usamos nuestro proxy local que funciona tanto en dev (Vite) como prod (Vercel)
+        const res = await fetch(`${STATS_URL}?t=${Date.now()}`, { signal: controller.signal });
         clearTimeout(timeoutId);
 
         if (res && res.ok) {
-          const html = await res.text();
-          // Extraer contenido entre <body> y </body>
-          const bodyMatch = html.match(/<body>(.*)<\/body>/i);
-          const rawData = bodyMatch ? bodyMatch[1] : html;
-          // El formato es: 2,1,282,10000,1,128,Artista - Cancion
-          const parts = rawData.split(',');
-          const songTitle = parts.length >= 7 ? parts.slice(6).join(',') : "La Espárrago Rock";
-          if (songTitle) {
-            const raw = songTitle || "";
-            const parts = raw.split(' - ');
+          const data = await res.json();
+
+          if (data && data.songtitle) {
+            const parts = data.songtitle.split(' - ');
             const artist = parts.length >= 2 ? parts[0].trim() : "La Espárrago Rock";
-            const title = parts.length >= 2 ? parts.slice(1).join(' - ').trim() : raw.trim();
+            const title = parts.length >= 2 ? parts.slice(1).join(' - ').trim() : data.songtitle.trim();
 
             if (latestMetadataRef.current.title !== title) {
               if (latestMetadataRef.current.title !== "Sintonizando...") {
@@ -115,7 +106,7 @@ function RadioApp() {
                   return [{ artist: latestMetadataRef.current.artist, title: latestMetadataRef.current.title, cover: latestCoverRef.current }, ...prev].slice(0, 5);
                 });
               }
-              setMetadata({ artist, title: title.includes("stats?") ? "Radio en Vivo" : title });
+              setMetadata({ artist, title });
             }
           }
         }
