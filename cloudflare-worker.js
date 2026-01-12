@@ -9,8 +9,8 @@ export default {
             });
         }
 
-        // Stream endpoint
-        const radioUrl = 'http://88.150.230.110:10718/;';
+        // Stream endpoint - URL correcta del servidor
+        const radioUrl = 'http://uk2freenew.listen2myradio.com:10718/;';
 
         try {
             // Simulamos ser la app de Android de radio

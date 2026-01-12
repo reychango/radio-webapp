@@ -2,8 +2,9 @@ import { useState, useRef, useEffect } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import CardPlayer from './components/CardPlayer';
 
-// URLs locales que funcionan tanto en desarrollo (Vite proxy) como producción (Vercel rewrites)
-const PROXY_URL = "/api/radio-stream";
+// Cloudflare Worker para streaming sin timeouts (elimina cortes de 5 min)
+const PROXY_URL = "https://radioproxy.reychango.workers.dev";
+// API de Vercel para metadatos
 const STATS_URL = "/api/metadata";
 
 function RadioApp() {
