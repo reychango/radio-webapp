@@ -1,19 +1,17 @@
 export const config = { runtime: 'edge' };
 
 export default async function handler(req) {
-    // 7.html es el endpoint clásico de Shoutcast: listeners,connected,max,unique,bitrate,songtitle
-    const targetUrl = "http://88.150.230.110:10718/7.html";
+    // Endpoint de stats en formato JSON
+    const targetUrl = "http://uk2freenew.listen2myradio.com:10718/stats?sid=1&json=1";
 
     try {
         const response = await fetch(targetUrl, {
             method: 'GET',
             headers: {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',
-                'Referer': 'http://uk2freenew.listen2myradio.com/',
-                'Origin': 'http://uk2freenew.listen2myradio.com/'
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+                'Accept': 'application/json, text/plain, */*',
             },
-            signal: AbortSignal.timeout(6000)
+            signal: AbortSignal.timeout(8000)
         });
 
         if (!response.ok) {
@@ -23,16 +21,9 @@ export default async function handler(req) {
             });
         }
 
-        const html = await response.text();
-        // Extraer contenido entre <body> y </body>
-        const bodyMatch = html.match(/<body>(.*)<\/body>/i);
-        const rawData = bodyMatch ? bodyMatch[1] : html;
+        const data = await response.json();
 
-        // El formato es: 2,1,282,10000,1,128,Artista - Cancion
-        const parts = rawData.split(',');
-        const songTitle = parts.length >= 7 ? parts.slice(6).join(',') : "La Espárrago Rock";
-
-        return new Response(JSON.stringify({ songtitle: songTitle }), {
+        return new Response(JSON.stringify(data), {
             status: 200,
             headers: {
                 "Content-Type": "application/json",

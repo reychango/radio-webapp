@@ -1,12 +1,10 @@
 {
-    "rewrites": [
-        {
-            "source": "/api/radio-stream",
-            "destination": "http://uk2freenew.listen2myradio.com:10718/;"
+    "functions": {
+        "api/radio-stream.js": {
+            "maxDuration": 60
         },
-        {
-            "source": "/api/metadata",
-            "destination": "http://uk2freenew.listen2myradio.com:10718/stats?sid=1&json=1"
+        "api/metadata.js": {
+            "maxDuration": 10
         }
-    ]
+    }
 }
