@@ -17,7 +17,6 @@ export const SITE_URL = 'https://laesparragorock.vercel.app';
 export const KO_FI_URL = 'https://ko-fi.com/juanfra1973';
 export const APK_URL =
   'https://github.com/reychango/laesparragorock/releases/latest/download/app-ads-release.apk';
-export const ANDROID_REPO_URL = 'https://github.com/reychango/laesparragorock';
 export const PRIVACY_URL = '/privacidad/';
 
 // Igual que RadioViewModel.POLL_INTERVAL_MS en la app Android.

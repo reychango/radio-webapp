@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Download,
-  ExternalLink,
-  Github,
   Heart,
   Moon,
   Share2,
@@ -15,7 +13,6 @@ import { useNowPlaying } from './hooks/useNowPlaying';
 import { useRadioEngine } from './hooks/useRadioEngine';
 import {
   APK_URL,
-  ANDROID_REPO_URL,
   KO_FI_URL,
   PLACEHOLDER_TITLE,
   PRIVACY_URL,
@@ -239,16 +236,6 @@ function RadioApp() {
               >
                 <Download size={18} aria-hidden="true" />
                 Descargar app Android
-              </a>
-              <a
-                className="ghost-button"
-                href={ANDROID_REPO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Github size={16} aria-hidden="true" />
-                Código en GitHub
-                <ExternalLink size={14} aria-hidden="true" />
               </a>
               <button type="button" className="ghost-button" onClick={shareApp}>
                 <Share2 size={16} aria-hidden="true" />
