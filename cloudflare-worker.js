@@ -1,6 +1,14 @@
-// Cloudflare Worker V3 - Simulando app de Android
+// Cloudflare Worker del proxy de audio de La Espárrago Rock.
+//
+// OJO: este Worker se despliega MANUALMENTE en Cloudflare (panel o `wrangler deploy`).
+// Editar este archivo no cambia el Worker ya publicado en
+// https://radioproxy.reychango.workers.dev, que la webapp usa como fuente principal del
+// stream (HTTPS, sin el límite de duración de las funciones de Vercel).
+//
+// GET /        -> retransmite el directo con UA de app Android y CORS abierto.
+// GET /test    -> texto de comprobación de que el Worker está vivo.
 export default {
-    async fetch(request, env, ctx) {
+    async fetch(request) {
         const url = new URL(request.url);
 
         if (url.pathname === '/test') {

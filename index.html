@@ -1,19 +1,62 @@
 <!doctype html>
 <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/logo.png" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>La Espárrago Rock</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-</head>
+    <title>La Espárrago Rock Radio — Radio online en directo</title>
+    <meta
+      name="description"
+      content="La Espárrago Rock Radio: rock en directo las 24 horas, sin registro. Escucha la radio, consulta las últimas canciones y descarga la app para Android."
+    />
+    <meta name="theme-color" content="#1A202C" />
 
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="La Espárrago Rock Radio" />
+    <meta property="og:title" content="La Espárrago Rock Radio — Radio online en directo" />
+    <meta
+      property="og:description"
+      content="Rock en directo 24 h, sin registro. Historial de canciones, carátulas y app gratuita para Android."
+    />
+    <meta property="og:url" content="https://radio-webapp-eight.vercel.app/" />
+    <meta property="og:image" content="https://radio-webapp-eight.vercel.app/icon-512.png" />
+    <meta property="og:locale" content="es_ES" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="La Espárrago Rock Radio — Radio online en directo" />
+    <meta
+      name="twitter:description"
+      content="Rock en directo 24 h, sin registro. Escucha la radio y la app Android."
+    />
+    <meta name="twitter:image" content="https://radio-webapp-eight.vercel.app/icon-512.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Aplica el tema guardado antes del primer pintado para evitar destellos.
+      try {
+        if (window.localStorage.getItem('is_dark_theme') === 'false') {
+          document.documentElement.classList.add('light-theme');
+          document.documentElement.style.colorScheme = 'light';
+        }
+      } catch (error) {
+        // localStorage no disponible: se mantiene el tema oscuro por defecto.
+      }
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

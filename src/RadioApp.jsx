@@ -1,297 +1,286 @@
-import { useState, useRef, useEffect } from 'react';
-import { Sun, Moon } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  Download,
+  ExternalLink,
+  Github,
+  Heart,
+  Moon,
+  Share2,
+  ShieldCheck,
+  Sun,
+} from 'lucide-react';
 import CardPlayer from './components/CardPlayer';
+import HistoryPanel from './components/HistoryPanel';
+import { useNowPlaying } from './hooks/useNowPlaying';
+import { useRadioEngine } from './hooks/useRadioEngine';
+import {
+  APK_URL,
+  ANDROID_REPO_URL,
+  KO_FI_URL,
+  PLACEHOLDER_TITLE,
+  PRIVACY_URL,
+  SITE_URL,
+  STATION_NAME,
+  STATION_FULL_NAME,
+} from './config';
+import { readDarkTheme, writeDarkTheme } from './lib/storage';
+import { buildSongShareText, shareContent } from './lib/share';
 
-// Cloudflare Worker para streaming sin timeouts (elimina cortes de 5 min)
-const PROXY_URL = "https://radioproxy.reychango.workers.dev";
-// API de Vercel para metadatos
-const STATS_URL = "/api/metadata";
+const THEME_COLORS = { dark: '#1A202C', light: '#E0D6C3' };
+const TOAST_MS = 3500;
 
 function RadioApp() {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [volume, setVolume] = useState(0.8);
-  const [metadata, setMetadata] = useState({ title: "Sintonizando...", artist: "La Espárrago Rock" });
-  const [history, setHistory] = useState([]);
-  const [coverUrl, setCoverUrl] = useState("/logo.png");
-  const [isDarkMode, setIsDarkMode] = useState(true);
-  const [isOnline, setIsOnline] = useState(navigator.onLine);
-  const [isStalled, setIsStalled] = useState(false);
+  const [isDark, setIsDark] = useState(() => readDarkTheme());
+  const [toast, setToast] = useState('');
+  const toastTimerRef = useRef(null);
 
-  const audioRef = useRef(null);
-  const latestMetadataRef = useRef(metadata);
-  const latestCoverRef = useRef(coverUrl);
-  const latestVolumeRef = useRef(volume);
-  const isConnectingRef = useRef(false);
+  const { status, isPlaying, volume, play, pause, toggle, stop, setVolume } = useRadioEngine();
+  const { song, coverUrl, history, clearHistory } = useNowPlaying();
 
-  // Initialize audio on mount
-  useEffect(() => {
-    if (!audioRef.current) {
-      audioRef.current = new Audio();
-    }
+  const title = song ? song.title : PLACEHOLDER_TITLE;
+  const artist = song ? song.artist : STATION_NAME;
+
+  const showToast = useCallback((message) => {
+    setToast(message);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToast(''), TOAST_MS);
   }, []);
 
-  // Network state detection
-  useEffect(() => {
-    const handleOnline = () => setIsOnline(true);
-    const handleOffline = () => setIsOnline(false);
-    window.addEventListener('online', handleOnline);
-    window.addEventListener('offline', handleOffline);
-    return () => {
-      window.removeEventListener('online', handleOnline);
-      window.removeEventListener('offline', handleOffline);
-    };
-  }, []);
+  useEffect(
+    () => () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    },
+    [],
+  );
 
-  // Sync refs
-  useEffect(() => { latestMetadataRef.current = metadata; }, [metadata]);
-  useEffect(() => { latestCoverRef.current = coverUrl; }, [coverUrl]);
+  // Tema: oscuro por defecto (`is_dark_theme`), aplicado sobre <html>.
   useEffect(() => {
-    latestVolumeRef.current = volume;
-    if (audioRef.current) audioRef.current.volume = volume;
-  }, [volume]);
+    const root = document.documentElement;
+    root.classList.toggle('light-theme', !isDark);
+    root.style.colorScheme = isDark ? 'dark' : 'light';
+    writeDarkTheme(isDark);
 
-  // Fetch Cover Art
-  useEffect(() => {
-    if (!metadata.artist || metadata.artist === "La Espárrago Rock") {
-      setCoverUrl("/logo.png");
-      return;
-    }
-    const controller = new AbortController();
-    const fetchCover = async () => {
-      try {
-        const query = encodeURIComponent(`${metadata.artist} ${metadata.title}`);
-        const response = await fetch(`https://itunes.apple.com/search?term=${query}&media=music&limit=1`, { signal: controller.signal });
-        const data = await response.json();
-        if (data.results && data.results.length > 0) {
-          setCoverUrl(data.results[0].artworkUrl100.replace('100x100bb', '600x600bb'));
-        } else {
-          setCoverUrl("/logo.png");
-        }
-      } catch (e) {
-        if (e.name !== 'AbortError') setCoverUrl("/logo.png");
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isDark ? THEME_COLORS.dark : THEME_COLORS.light);
+  }, [isDark]);
+
+  const share = useCallback(
+    async ({ shareTitle, text, url }) => {
+      const result = await shareContent({ title: shareTitle, text, url });
+      if (result === 'copied') showToast('Texto copiado al portapapeles.');
+      if (result === 'failed') showToast('No se pudo compartir en este navegador.');
+    },
+    [showToast],
+  );
+
+  const shareSong = useCallback(
+    (target) => {
+      const songTitle = target && target.title ? target.title : song && song.title;
+      const songArtist = target && target.artist ? target.artist : song && song.artist;
+      if (!songTitle) {
+        showToast('Todavía no hay ninguna canción sonando.');
+        return;
       }
-    };
-    fetchCover();
-    return () => controller.abort();
-  }, [metadata.artist, metadata.title]);
+      share({
+        shareTitle: 'La Espárrago Rock',
+        text: buildSongShareText({ title: songTitle, artist: songArtist }),
+        url: SITE_URL,
+      });
+    },
+    [share, showToast, song],
+  );
 
-  const metadataControllerRef = useRef(null);
+  const shareApp = useCallback(() => {
+    share({
+      shareTitle: STATION_FULL_NAME,
+      text: 'Estoy escuchando La Espárrago Rock.',
+      url: SITE_URL,
+    });
+  }, [share]);
 
-  // Metadata polling
+  // Controles del sistema (bloqueo de pantalla, teclas multimedia, notificación del SO).
   useEffect(() => {
-    let interval;
-    const fetchMetadata = async () => {
-      if (!isOnline) return;
-      if (metadataControllerRef.current) metadataControllerRef.current.abort();
-      const controller = new AbortController();
-      metadataControllerRef.current = controller;
-
-      try {
-        const timeoutId = setTimeout(() => controller.abort(), 8000);
-        // Usamos nuestro proxy local que funciona tanto en dev (Vite) como prod (Vercel)
-        const res = await fetch(`${STATS_URL}?t=${Date.now()}`, { signal: controller.signal });
-        clearTimeout(timeoutId);
-
-        if (res && res.ok) {
-          const data = await res.json();
-
-          if (data && data.songtitle) {
-            const parts = data.songtitle.split(' - ');
-            const artist = parts.length >= 2 ? parts[0].trim() : "La Espárrago Rock";
-            const title = parts.length >= 2 ? parts.slice(1).join(' - ').trim() : data.songtitle.trim();
-
-            if (latestMetadataRef.current.title !== title) {
-              if (latestMetadataRef.current.title !== "Sintonizando...") {
-                setHistory(prev => {
-                  if (prev.some(s => s.title === title)) return prev;
-                  return [{ artist: latestMetadataRef.current.artist, title: latestMetadataRef.current.title, cover: latestCoverRef.current }, ...prev].slice(0, 5);
-                });
-              }
-              setMetadata({ artist, title });
-            }
-          }
-        }
-      } catch (e) { } finally {
-        if (metadataControllerRef.current === controller) metadataControllerRef.current = null;
-      }
-    };
-
-    fetchMetadata();
-    interval = setInterval(fetchMetadata, 15000);
-    return () => {
-      clearInterval(interval);
-      if (metadataControllerRef.current) metadataControllerRef.current.abort();
-    };
-  }, [isOnline]);
-
-  const setupAudio = () => {
-    if (isConnectingRef.current) return;
-    isConnectingRef.current = true;
-
-    setTimeout(() => {
-      isConnectingRef.current = false;
-    }, 2000);
-
-    console.log("🎯 Lanzando V35-PROXY-DIRECT...");
-
-    // V35: Usamos el proxy de Vercel directamente
-    const streamUrl = PROXY_URL + "?t=" + Date.now();
-    console.log("🔗 Conectando a proxy:", streamUrl);
-
-
-    if (audioRef.current) {
-      try {
-        audioRef.current.pause();
-        audioRef.current.onplay = null;
-        audioRef.current.onpause = null;
-        audioRef.current.onerror = null;
-        audioRef.current.onended = null;
-      } catch (e) { }
-    }
-
-    const newAudio = new Audio();
-    newAudio.volume = latestVolumeRef.current;
-
-    newAudio.addEventListener('error', (e) => {
-      console.error("❌ Error de audio. Recuperando en 5s...");
-      if (isPlaying) setTimeout(setupAudio, 5000);
-    });
-
-    newAudio.addEventListener('ended', () => {
-      console.warn("🏁 Conexión finalizada. Reconectando...");
-      if (isPlaying) setTimeout(setupAudio, 5000);
-    });
-
-    newAudio.addEventListener('playing', () => {
-      console.log("▶️ Música sonando (V35-PROXY-DIRECT)");
-      setIsStalled(false);
-    });
-
-    audioRef.current = newAudio;
-
-    if (isPlaying) {
-      newAudio.src = streamUrl;
-      newAudio.play().catch(() => {
-        // Silently retry on next watchdog
+    const session = navigator.mediaSession;
+    if (!session) return;
+    if (typeof window.MediaMetadata === 'function') {
+      const absoluteCover = coverUrl.startsWith('http')
+        ? coverUrl
+        : new URL(coverUrl, window.location.origin).href;
+      session.metadata = new window.MediaMetadata({
+        title,
+        artist,
+        album: STATION_FULL_NAME,
+        artwork: [{ src: absoluteCover, sizes: '512x512' }],
       });
     }
-  };
-
-  // Lifecycle
-  // No Watchdog in V21
-
-  // Playback Control
-  useEffect(() => {
-    if (isPlaying && isOnline) {
-      setupAudio();
-    } else if (audioRef.current) {
-      audioRef.current.pause();
+    try {
+      session.playbackState = isPlaying ? 'playing' : 'paused';
+    } catch {
+      // Algunos navegadores no permiten escribir playbackState.
     }
-  }, [isPlaying, isOnline]);
+  }, [title, artist, coverUrl, isPlaying]);
 
-  const handleStop = () => {
-    setIsPlaying(false);
-  };
+  useEffect(() => {
+    const session = navigator.mediaSession;
+    if (!session) return undefined;
+
+    const handlers = { play, pause, stop };
+
+    Object.entries(handlers).forEach(([action, handler]) => {
+      try {
+        session.setActionHandler(action, handler);
+      } catch {
+        // Acción no soportada por el navegador.
+      }
+    });
+
+    return () => {
+      Object.keys(handlers).forEach((action) => {
+        try {
+          session.setActionHandler(action, null);
+        } catch {
+          // Nada que limpiar.
+        }
+      });
+    };
+  }, [play, pause, stop]);
 
   return (
-    <div className="container fade-in">
+    <div className="app">
+      <header className="app-header">
+        <div className="brand">
+          <img
+            className="brand-logo"
+            src="/icon-192.png"
+            alt=""
+            width="56"
+            height="56"
+          />
+          <div className="brand-text">
+            <p className="brand-eyebrow">Radio online · 24 h · Sin registro</p>
+            <h1 className="brand-title">{STATION_FULL_NAME}</h1>
+          </div>
+        </div>
 
-      {/* Logo Header */}
-      <header className="header" style={{ marginBottom: '1.5rem' }}>
         <button
+          type="button"
           className="theme-toggle"
-          onClick={() => setIsDarkMode(!isDarkMode)}
-          title={isDarkMode ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+          onClick={() => setIsDark((previous) => !previous)}
+          aria-label={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+          aria-pressed={!isDark}
+          title={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
         >
-          {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
+          {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
         </button>
-
-        <img
-          src="/logo.png"
-          style={{ height: '200px', width: 'auto', borderRadius: '1.5rem', display: 'block', margin: '0 auto' }}
-          className="logo-large"
-          alt="Logo"
-        />
       </header>
 
-      {/* Widget Card */}
-      <main className="card">
+      <main className="app-main">
+        <CardPlayer
+          status={status}
+          isPlaying={isPlaying}
+          volume={volume}
+          title={title}
+          artist={artist}
+          coverUrl={coverUrl}
+          onToggle={toggle}
+          onStop={stop}
+          onVolumeChange={setVolume}
+          onShareSong={() => shareSong()}
+          shareDisabled={!song}
+        />
 
-        {/* Player Section */}
-        <div className="player-section">
-          {/* Cover Art Left */}
-          <div className="cover-wrapper">
-            <img src={coverUrl} className="cover-img" alt="Cover" />
+        <HistoryPanel
+          history={history}
+          currentSong={song}
+          onClear={clearHistory}
+          onShare={shareSong}
+        />
+
+        <section className="support-card" aria-labelledby="support-title">
+          <div className="support-icon" aria-hidden="true">
+            <Heart size={22} />
           </div>
-
-          {/* Controls Right */}
-          <CardPlayer
-            isPlaying={isPlaying}
-            isStalled={isStalled}
-            onPlayPause={() => setIsPlaying(!isPlaying)}
-            onStop={handleStop}
-            volume={volume}
-            onVolumeChange={(v) => setVolume(v)}
-            metadata={metadata}
-          />
-        </div>
-
-        {/* History Section */}
-        <section className="history-section">
-          <div className="section-title">
-            <span>Historial</span>
-            <span style={{ color: '#3b82f6', fontSize: '0.75rem' }}>EN DIRECTO</span>
+          <div className="support-body">
+            <h2 id="support-title" className="support-title">
+              Apoya La Espárrago Rock
+            </h2>
+            <p className="support-text">
+              La radio se mantiene gracias a los oyentes: el servidor, el streaming y las
+              licencias se pagan entre todos. Cualquier ayuda, por pequeña que sea, suma.
+            </p>
           </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-            {history.map((song, i) => (
-              <div key={i} className="history-item">
-                <div className="item-index" style={{ padding: 0, overflow: 'hidden' }}>
-                  <img
-                    src={song.cover || "/logo.png"}
-                    alt="Thumbnail"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                    onError={(e) => e.target.src = "/logo.png"}
-                  />
-                </div>
-                <div className="item-info">
-                  <div className="item-title">{song.title}</div>
-                  <div className="item-artist">{song.artist}</div>
-                </div>
-              </div>
-            ))}
-            {history.length === 0 && (
-              <p style={{ textAlign: 'center', color: '#94a3b8', padding: '1rem', fontStyle: 'italic', fontSize: '0.875rem' }}>Buscando canciones...</p>
-            )}
-          </div>
+          <a
+            className="primary-button"
+            href={KO_FI_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Heart size={18} aria-hidden="true" />
+            Hacer una donación
+          </a>
         </section>
 
+        <section className="app-card" aria-labelledby="download-title">
+          <div className="app-card-body">
+            <h2 id="download-title" className="section-title">
+              Llévate la radio en el bolsillo
+            </h2>
+            <p className="section-subtitle">
+              La app para Android es gratis y no necesita cuenta ni registro. Incluye
+              reproducción en segundo plano y controles en la pantalla de bloqueo.
+            </p>
+            <p className="store-note">Gratis · Android 7.0 o superior · Versión con publicidad discreta</p>
+            <div className="link-row">
+              <a
+                className="primary-button"
+                href={APK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Download size={18} aria-hidden="true" />
+                Descargar app Android
+              </a>
+              <a
+                className="ghost-button"
+                href={ANDROID_REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Github size={16} aria-hidden="true" />
+                Código en GitHub
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+              <button type="button" className="ghost-button" onClick={shareApp}>
+                <Share2 size={16} aria-hidden="true" />
+                Compartir la app
+              </button>
+              <a className="ghost-button" href={PRIVACY_URL}>
+                <ShieldCheck size={16} aria-hidden="true" />
+                Política de privacidad
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
 
-      {/* Ad Placement */}
-      <section className="ad-section">
-        <div className="ad-wrapper">
-          <div className="ad-label">Publicidad</div>
-          {/* Aquí puedes pegar el código de AdSense o Monetag una vez lo tengas */}
-          <div style={{ fontSize: '0.8rem', opacity: 0.3, fontStyle: 'italic' }}>Espacio reservado para anunciantes</div>
-        </div>
-      </section>
-
-      {/* Friends Links */}
-      <section className="friends-links">
-        <a href="https://www.reychango.es" target="_blank" rel="noopener noreferrer" className="friend-link">
-          WWW.REYCHANGO.ES
-        </a>
-        <a href="https://www.huetortajar.com" target="_blank" rel="noopener noreferrer" className="friend-link">
-          WWW.HUETORTAJAR.COM
-        </a>
-      </section>
-
-      {/* Footer */}
-      <footer style={{ textAlign: 'center', marginTop: '0.5rem', opacity: 0.3, fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.2em' }}>
-        &copy; {new Date().getFullYear()} LA ESPÁRRAGO ROCK
+      <footer className="app-footer">
+        <nav className="footer-links" aria-label="Enlaces de la emisora">
+          <a href="https://www.reychango.es" target="_blank" rel="noopener noreferrer">
+            WWW.REYCHANGO.ES
+          </a>
+          <a href="https://www.huetortajar.com" target="_blank" rel="noopener noreferrer">
+            WWW.HUETORTAJAR.COM
+          </a>
+          <a href={PRIVACY_URL}>Privacidad</a>
+        </nav>
+        <p className="footer-copy">
+          © {new Date().getFullYear()} {STATION_NAME} · Rock en directo
+        </p>
       </footer>
 
+      <div className={`toast${toast ? ' is-visible' : ''}`} role="status" aria-live="polite">
+        {toast}
+      </div>
     </div>
   );
 }

@@ -1,56 +1,139 @@
-import { Play, Pause, Square, Volume2, VolumeX } from 'lucide-react';
+import { useState } from 'react';
+import { Pause, Play, Share2, Square, Volume2, VolumeX } from 'lucide-react';
+import { PLACEHOLDER_COVER } from '../config';
 
-const CardPlayer = ({ isPlaying, isStalled, onPlayPause, onStop, volume, onVolumeChange, metadata }) => {
-    return (
-        <div className="controls-wrapper">
+const STATUS_LABELS = {
+  idle: 'Listo para escuchar',
+  loading: 'Conectando con el directo…',
+  live: 'En directo',
+  recovering: 'Recuperando la señal…',
+  offline: 'Sin conexión con la radio',
+};
 
-            {/* Title & Artist */}
-            <div>
-                {isStalled ? (
-                    <div className="status-badge" style={{ color: '#3b82f6', fontSize: '0.75rem', fontWeight: 700, marginBottom: '0.25rem' }}>
-                        RECUPERANDO...
-                    </div>
-                ) : null}
-                <h2 className="title">{metadata.title}</h2>
-                <p className="artist">{metadata.artist}</p>
-            </div>
+const VU_BARS = 12;
 
-            {/* Vumeter Visualization */}
-            <div className={`vumeter-container ${isPlaying ? 'vumeter-active' : ''}`} style={{ marginTop: '1.5rem' }}>
-                {[...Array(12)].map((_, i) => (
-                    <div key={i} className="vumeter-bar"></div>
-                ))}
-            </div>
+const CardPlayer = ({
+  status,
+  isPlaying,
+  volume,
+  title,
+  artist,
+  coverUrl,
+  onToggle,
+  onStop,
+  onVolumeChange,
+  onShareSong,
+  shareDisabled,
+}) => {
+  // Si una carátula falla se recuerda esa URL concreta: al cambiar de canción se
+  // vuelve a intentar con la nueva portada sin necesidad de reiniciar el estado.
+  const [failedSrc, setFailedSrc] = useState('');
+  const source = failedSrc === coverUrl ? PLACEHOLDER_COVER : coverUrl;
+  const muted = volume === 0;
+  const showRetry = status === 'offline' || status === 'recovering';
 
-            {/* Buttons: Play/Pause and Stop Only */}
-            <div className="buttons-row" style={{ justifyContent: 'center', gap: '2rem' }}>
-                <button onClick={onStop} className="small-btn hover:text-red-500" title="Detener">
-                    <Square size={32} fill="currentColor" />
-                </button>
+  return (
+    <section className="player-card" aria-label="Reproductor de la radio">
+      <div className="cover-frame">
+        <img
+          className="cover-image"
+          src={source}
+          alt={`Carátula de ${title}`}
+          width="320"
+          height="320"
+          onError={() => setFailedSrc(coverUrl)}
+        />
+      </div>
 
-                <button onClick={onPlayPause} className="play-btn shadow-lg" title={isPlaying ? "Pausar" : "Reproducir"}>
-                    {isPlaying ? <Pause size={32} fill="currentColor" /> : <Play size={32} fill="currentColor" className="ml-1" />}
-                </button>
-            </div>
+      <div className="player-body">
+        <p className={`status status-${status}`} role="status" aria-live="polite">
+          <span className="status-dot" aria-hidden="true" />
+          {STATUS_LABELS[status] ?? STATUS_LABELS.idle}
+        </p>
 
-            {/* Volume */}
-            <div className="volume-area">
-                <button onClick={() => onVolumeChange(volume === 0 ? 0.5 : 0)} className="small-btn">
-                    {volume === 0 ? <VolumeX size={18} /> : <Volume2 size={18} />}
-                </button>
-                <input
-                    type="range"
-                    min="0"
-                    max="1"
-                    step="0.01"
-                    value={volume}
-                    onChange={(e) => onVolumeChange(parseFloat(e.target.value))}
-                    className="volume-slider"
-                />
-            </div>
+        <h2 className="song-title">{title}</h2>
+        <p className="song-artist">{artist}</p>
 
+        <div className={`vu-meter${isPlaying ? ' is-active' : ''}`} aria-hidden="true">
+          {Array.from({ length: VU_BARS }, (_, index) => (
+            <span key={index} className="vu-bar" />
+          ))}
         </div>
-    );
+
+        <div className="transport">
+          <button
+            type="button"
+            className="icon-button"
+            onClick={onStop}
+            aria-label="Detener la reproducción"
+            title="Detener"
+          >
+            <Square size={20} aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            className="play-button"
+            onClick={onToggle}
+            aria-label={isPlaying ? 'Pausar el directo' : 'Reproducir el directo'}
+            title={isPlaying ? 'Pausar' : 'Reproducir'}
+          >
+            {isPlaying ? (
+              <Pause size={28} aria-hidden="true" fill="currentColor" />
+            ) : (
+              <Play size={28} aria-hidden="true" fill="currentColor" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            className="icon-button"
+            onClick={onShareSong}
+            disabled={shareDisabled}
+            aria-label="Compartir canción"
+            title="Compartir canción"
+          >
+            <Share2 size={20} aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="volume-row">
+          <button
+            type="button"
+            className="icon-button icon-button-small"
+            onClick={() => onVolumeChange(muted ? 0.8 : 0)}
+            aria-label={muted ? 'Activar sonido' : 'Silenciar'}
+            aria-pressed={muted}
+            title={muted ? 'Activar sonido' : 'Silenciar'}
+          >
+            {muted ? <VolumeX size={18} aria-hidden="true" /> : <Volume2 size={18} aria-hidden="true" />}
+          </button>
+
+          <input
+            className="volume-slider"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value={volume}
+            onChange={(event) => onVolumeChange(Number.parseFloat(event.target.value))}
+            aria-label="Volumen"
+            aria-valuetext={`${Math.round(volume * 100)} %`}
+          />
+
+          <span className="volume-value" aria-hidden="true">
+            {Math.round(volume * 100)}%
+          </span>
+        </div>
+
+        {showRetry ? (
+          <p className="playback-hint">
+            Sin conexión con la radio. Comprueba tu conexión e inténtalo de nuevo.
+          </p>
+        ) : null}
+      </div>
+    </section>
+  );
 };
 
 export default CardPlayer;

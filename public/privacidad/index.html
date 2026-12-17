@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de Privacidad — La Espárrago Rock</title>
+<meta name="description" content="Política de privacidad de las aplicaciones La Espárrago Rock y La Espárrago Rock Radio.">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    --bg: #f7f5f2;
+    --surface: #ffffff;
+    --text: #1d1b19;
+    --muted: #5f5a54;
+    --line: #e2ddd6;
+    --accent: #a8321f;
+    --accent-soft: #f6e6e2;
+
+
+    --radius: 14px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14120f;
+      --surface: #1d1a17;
+      --text: #f1ede7;
+      --muted: #b0a89e;
+      --line: #322d28;
+      --accent: #ff8b6f;
+      --accent-soft: #2a1d19;
+
+
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    letter-spacing: 0.005em;
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 20px 72px;
+  }
+
+  header.doc-head {
+    padding: 8px 0 26px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+  }
+
+  .kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
+    line-height: 1.15;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 60ch;
+  }
+
+  .meta {
+    margin-top: 18px;
+    font-size: 0.86rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin-bottom: 40px;
+  }
+
+  nav.toc h2 {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 10px;
+    border: 0;
+    padding: 0;
+  }
+
+  nav.toc ol {
+    margin: 0;
+    padding-left: 1.3em;
+    columns: 2;
+    column-gap: 28px;
+    font-size: 0.94rem;
+  }
+
+  nav.toc li { margin: 3px 0; break-inside: avoid; }
+
+  nav.toc a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  nav.toc a:hover { border-bottom-color: var(--accent); }
+
+  section { margin-bottom: 38px; scroll-margin-top: 16px; }
+
+  h2 {
+    font-size: 1.2rem;
+    line-height: 1.3;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: 1rem;
+    margin: 22px 0 8px;
+    color: var(--text);
+  }
+
+  p { margin: 0 0 14px; }
+
+  ul, ol { margin: 0 0 16px; padding-left: 1.35em; }
+
+  li { margin-bottom: 7px; }
+
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+
+  strong { font-weight: 650; }
+
+  
+
+  .table-scroll {
+    overflow-x: auto;
+    margin: 0 0 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 520px;
+    font-size: 0.92rem;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  th {
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  tr:last-child td { border-bottom: 0; }
+
+  .callout {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 0 0 18px;
+    font-size: 0.95rem;
+  }
+
+  .callout p:last-child { margin-bottom: 0; }
+
+  footer.doc-foot {
+    margin-top: 48px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  footer.doc-foot p { margin: 0 0 6px; }
+
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .wrap { padding: 22px 16px 56px; }
+    nav.toc ol { columns: 1; }
+  }
+
+  @media print {
+    body { background: #fff; color: #000; }
+    nav.toc { display: none; }
+    a { color: #000; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="doc-head">
+    <span class="kicker">Política de Privacidad</span>
+    <h1>La Espárrago Rock</h1>
+    <p class="lead">
+      Política de privacidad conjunta de las aplicaciones <strong>La Espárrago Rock</strong>
+      y <strong>La Espárrago Rock Radio</strong>, una radio online dedicada al rock.
+    </p>
+    <div class="meta">
+      <span>Última actualización: <span>17 de diciembre de 2026</span></span>
+      <span>Se aplica a: Android y web</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Índice de contenidos">
+    <h2>Contenido</h2>
+    <ol>
+      <li><a href="#responsable">Responsable del tratamiento</a></li>
+      <li><a href="#ambito">A qué apps se aplica</a></li>
+      <li><a href="#no-recogemos">Lo que no pedimos ni recogemos</a></li>
+      <li><a href="#local">Datos guardados en tu dispositivo</a></li>
+      <li><a href="#red">Conexiones a internet</a></li>
+      <li><a href="#publicidad">Publicidad (versión «Radio»)</a></li>
+      <li><a href="#consentimiento">Consentimiento y cómo cambiarlo</a></li>
+      <li><a href="#donaciones">Donaciones con Ko-fi</a></li>
+      <li><a href="#compartir">Compartir contenidos</a></li>
+      <li><a href="#venta">No vendemos datos</a></li>
+      <li><a href="#base">Base jurídica</a></li>
+      <li><a href="#conservacion">Conservación</a></li>
+      <li><a href="#derechos">Tus derechos</a></li>
+      <li><a href="#menores">Menores</a></li>
+      <li><a href="#seguridad">Seguridad</a></li>
+      <li><a href="#cambios">Cambios en esta política</a></li>
+    </ol>
+  </nav>
+
+  <section id="responsable">
+    <h2>1. Responsable del tratamiento y contacto</h2>
+    <p>
+      El responsable del tratamiento de los datos relacionados con estas aplicaciones es
+      <strong><span>Reychango</span></strong>.
+    </p>
+    <ul>
+      <li>Correo de contacto para cualquier duda sobre privacidad: <strong><span>reychango@gmail.com</span></strong></li>
+      <li>Sitio web: <strong><span>radio-webapp-eight.vercel.app</span></strong></li>
+      <li>País de establecimiento: España (Unión Europea)</li>
+    </ul>
+    <p>
+      Las apps no tienen servidores propios de usuarios ni base de datos de oyentes: no hay
+      registro, ni cuentas, ni perfiles. La mayor parte de lo que guarda la app se queda en tu
+      propio teléfono.
+    </p>
+  </section>
+
+  <section id="ambito">
+    <h2>2. Ámbito de aplicación</h2>
+    <p>Esta política cubre las dos versiones de la misma aplicación, distribuidas por separado:</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>App</th><th>Identificador</th><th>Qué incluye</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>La Espárrago Rock</strong></td>
+            <td><code>com.reychango.laesparragorock</code></td>
+            <td>Versión sin publicidad. No incluye SDK de anuncios ni realiza peticiones publicitarias.</td>
+          </tr>
+          <tr>
+            <td><strong>La Espárrago Rock Radio</strong></td>
+            <td><code>com.reychango.laesparragorock.ads</code></td>
+            <td>Versión gratuita. Muestra anuncios de Google AdMob y usa el sistema de consentimiento de Google (UMP).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Allí donde una sección afecte solo a una de las dos versiones, se indica expresamente. Las
+      dos apps pueden instalarse en el mismo teléfono a la vez y no comparten datos entre sí.
+    </p>
+    <p>
+      Esta política se aplica igualmente si instalas la aplicación desde una tienda de
+      aplicaciones o desde un archivo APK descargado de la web.
+    </p>
+    <p>
+      Esta política también cubre la <strong>webapp</strong> publicada en
+      <a href="https://radio-webapp-eight.vercel.app/">radio-webapp-eight.vercel.app</a>, que
+      permite escuchar la misma emisora desde el navegador sin instalar nada. La web no tiene
+      cuentas de usuario ni cookies propias, no muestra publicidad y no incluye ningún SDK de
+      anuncios ni de analítica. Su botón de donación abre Ko-fi en una pestaña nueva, un sitio
+      externo con su propia política de privacidad.
+    </p>
+
+  </section>
+
+  <section id="no-recogemos">
+    <h2>3. Lo que no pedimos ni recogemos</h2>
+    <p>Para usar la app <strong>no</strong> se solicita ni se recoge:</p>
+    <ul>
+      <li>Nombre, apellidos, correo electrónico, teléfono ni ningún dato de identificación.</li>
+      <li>Creación de cuenta, inicio de sesión con redes sociales o suscripción a boletines.</li>
+      <li>Ubicación precisa (GPS). La app no pide permisos de ubicación.</li>
+      <li>Contactos, calendario, fotos, micrófono, cámara ni archivos del dispositivo.</li>
+      <li>Datos de salud, ideología, religión u otras categorías especiales.</li>
+      <li>Datos de pago: la app no procesa pagos de ningún tipo.</li>
+    </ul>
+    <p>
+      La app tampoco incluye herramientas de analítica, de seguimiento de uso ni de informe de
+      fallos (no hay Firebase, Google Analytics ni Crashlytics).
+    </p>
+  </section>
+
+  <section id="local">
+    <h2>4. Datos guardados únicamente en tu dispositivo</h2>
+    <p>
+      La app guarda en su almacenamiento privado, dentro del teléfono, un conjunto muy reducido
+      de datos. Nada de esto se envía a un servidor del titular:
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Qué se guarda</th><th>Dónde</th><th>Para qué</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Historial de las <strong>5 últimas canciones</strong>: título, artista y dirección de la portada</td>
+            <td>Almacenamiento privado de la app (DataStore, archivo <code>history_preferences</code>)</td>
+            <td>Mostrar el historial al abrir la hoja correspondiente, también tras cerrar la app</td>
+          </tr>
+          <tr>
+            <td>Preferencia de <strong>tema claro u oscuro</strong></td>
+            <td>Almacenamiento privado de la app (DataStore, archivo <code>theme_preferences</code>)</td>
+            <td>Recordar tu elección visual entre sesiones</td>
+          </tr>
+          <tr>
+            <td><strong>Solo versión «Radio»</strong>: copia del archivo de configuración remota y la fecha en que se descargó</td>
+            <td>Almacenamiento privado de la app (preferencias <code>version_gate</code>)</td>
+            <td>Comprobar si la versión instalada sigue vigente sin repetir la consulta cada vez que abres la app (se renueva cada 12 horas)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      No hay lista de favoritos ni otros ajustes persistentes: el resto de la información (canción
+      actual, portada, estado del reproductor) vive solo en memoria y desaparece al cerrar la app.
+    </p>
+
+    <h3>Cómo borrar estos datos</h3>
+    <ul>
+      <li><strong>Borrar los datos de la app:</strong> Ajustes del teléfono → Aplicaciones → «La Espárrago Rock» (o «La Espárrago Rock Radio») → Almacenamiento → <em>Borrar datos</em>. Elimina el historial, el tema y la copia de la configuración remota.</li>
+      <li><strong>Desinstalar la app:</strong> al desinstalarla se elimina todo lo que había guardado. Si antes borras los datos, no queda nada.</li>
+    </ul>
+
+    <h3>Copia de seguridad del sistema Android</h3>
+    <p>
+      La aplicación permite que Android incluya sus datos en la copia de seguridad del dispositivo
+      (por ejemplo, la copia de Google del teléfono). Esa copia la gestiona el sistema operativo y
+      tu cuenta de Google, no la app. Puedes desactivarla en los ajustes de copia de seguridad de
+      Android; si la tienes activa, el historial y el tema podrían restaurarse al cambiar de móvil.
+    </p>
+    <h3>Datos que guarda la webapp en el navegador</h3>
+    <p>
+      La webapp tampoco usa cookies propias ni tiene cuentas. Para recordar tus preferencias
+      guarda tres datos en el <code>localStorage</code> de tu navegador; se quedan en tu equipo y
+      no se envían a ningún servidor del titular:
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Qué se guarda</th><th>Dónde</th><th>Para qué</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Historial de las <strong>5 últimas canciones</strong>: título, artista y dirección de la portada</td>
+            <td><code>localStorage</code> del navegador, clave <code>esparrago_history</code></td>
+            <td>Mostrar el historial al volver a la web</td>
+          </tr>
+          <tr>
+            <td>Preferencia de <strong>tema claro u oscuro</strong></td>
+            <td><code>localStorage</code> del navegador, clave <code>is_dark_theme</code></td>
+            <td>Recordar tu elección entre visitas</td>
+          </tr>
+          <tr>
+            <td><strong>Volumen</strong> del reproductor</td>
+            <td><code>localStorage</code> del navegador, clave <code>esparrago_volume</code></td>
+            <td>Mantener el nivel de sonido que elegiste</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Puedes borrar estos datos cuando quieras desde los ajustes de tu navegador (borrar datos de
+      navegación del sitio) o con el botón <em>Vaciar</em> del historial de la webapp. El
+      historial no tiene plazo automático de caducidad.
+    </p>
+
+  </section>
+
+  <section id="red">
+    <h2>5. Conexiones a internet</h2>
+    <p>
+      La app necesita conexión a internet para emitir la radio y para mostrar la portada de la
+      canción. Estas son todas las conexiones que realiza:
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Destino</th><th>Para qué</th><th>Qué se transmite</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Servidor de la emisora, alojado por el proveedor de streaming <code>listen2myradio.com</code> (HTTP)</td>
+            <td>Reproducir el audio en directo y consultar datos técnicos de la emisión</td>
+            <td>La petición habitual de cualquier conexión: dirección IP, fecha y hora, y datos técnicos del reproductor</td>
+          </tr>
+          <tr>
+            <td><code>api.deezer.com</code> (HTTPS)</td>
+            <td>Buscar la portada de la canción que está sonando</td>
+            <td>El texto de búsqueda: <strong>artista y título de la canción</strong>. No se envía ningún identificador personal</td>
+          </tr>
+          <tr>
+            <td><code>itunes.apple.com</code> (HTTPS)</td>
+            <td>Buscar la portada si Deezer no la encuentra</td>
+            <td>El mismo texto de búsqueda: artista y título</td>
+          </tr>
+          <tr>
+            <td>Servidores de imágenes de Deezer y Apple (HTTPS)</td>
+            <td>Descargar la carátula encontrada</td>
+            <td>La petición de la imagen</td>
+          </tr>
+          <tr>
+            <td>URL de configuración remota indicada por el titular — <span>radio-webapp-eight.vercel.app</span> (solo versión «Radio»)</td>
+            <td>Comprobar si la versión instalada sigue vigente</td>
+            <td>Petición estándar; no se envía ningún dato del usuario. Si el titular no configura esta URL, no se realiza ninguna petición</td>
+          </tr>
+          <tr>
+            <td>Servidores de Google (solo versión «Radio»)</td>
+            <td>Publicidad y gestión del consentimiento</td>
+            <td>Se detalla en la sección 6</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Dirección IP y registros del proveedor de streaming</h3>
+    <p>
+      Como en cualquier conexión a internet, para que el audio llegue a tu teléfono es necesario que
+      el servidor que lo emite conozca tu dirección IP. El proveedor de streaming
+      (<code>listen2myradio.com</code>) puede registrar técnicamente la IP, la fecha, la hora y el
+      tipo de reproductor de cada conexión con fines de funcionamiento y estadísticas, de forma
+      ajena a la app y fuera de su control. Esas prácticas se rigen por la política de dicho
+      proveedor. La app no envía a ese servidor tu nombre, tu correo ni ningún identificador propio.
+    </p>
+    <p>
+      Igual ocurre con Deezer y Apple al buscar una portada: reciben la petición y tu IP, y el texto
+      «artista + título» de la canción en emisión. No reciben datos que te identifiquen directamente.
+    </p>
+  </section>
+
+  <section id="publicidad">
+    <h2>6. Publicidad (solo en «La Espárrago Rock Radio»)</h2>
+    <p>
+      La versión gratuita se financia con publicidad servida por <strong>Google AdMob</strong>, que
+      se apoya en la plataforma de consentimiento de Google (<strong>UMP</strong>). La versión
+      <strong>La Espárrago Rock</strong> no incluye el SDK de anuncios y no hace ninguna petición
+      publicitaria.
+    </p>
+
+    <h3>Dónde aparece la publicidad</h3>
+    <ul>
+      <li>Un <strong>banner adaptativo</strong> dentro de la hoja «Apoya la radio».</li>
+      <li>Un <strong>anuncio nativo</strong> al final de la hoja de Historial.</li>
+    </ul>
+    <p>
+      No hay anuncios intersticiales a pantalla completa, ni anuncios insertados en el audio, ni
+      ventanas emergentes. Si no hay consentimiento, el SDK no se inicializa y no se solicita ni se
+      muestra ningún anuncio; la radio funciona igual.
+    </p>
+
+    <h3>Datos que trata Google</h3>
+    <p>Al solicitar anuncios, Google puede tratar, según el consentimiento otorgado:</p>
+    <ul>
+      <li>El identificador de publicidad de Android y otros identificadores del dispositivo o de la instalación de la app.</li>
+      <li>La dirección IP y la ubicación aproximada derivada de ella (por ejemplo, ciudad o región).</li>
+      <li>Datos técnicos: modelo de dispositivo, versión del sistema, idioma, tipo de conexión y versión de la app.</li>
+      <li>Interacciones con el anuncio: impresiones, visualizaciones y clics.</li>
+      <li>Datos de diagnóstico y de prevención de fraude publicitario.</li>
+    </ul>
+    <p>
+      Google actúa como responsable independiente respecto de esos tratamientos. Puedes consultar
+      cómo los realiza en la
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidad de Google</a>
+      y en la información sobre
+      <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">publicidad de Google</a>.
+    </p>
+    <p>
+      La app no recibe de Google datos que te identifiquen individualmente: solo le indica si hay
+      consentimiento para pedir anuncios.
+    </p>
+  </section>
+
+  <section id="consentimiento">
+    <h2>7. Consentimiento publicitario y cómo cambiarlo</h2>
+    <p>
+      La primera vez que abres la versión «Radio», el sistema de consentimiento de Google comprueba
+      si en tu país es necesario pedirte autorización. Si lo es, muestra un formulario con las
+      opciones de aceptar, rechazar o configurar las finalidades publicitarias. La app no solicita
+      anuncios hasta conocer tu decisión, y si rechazas el consentimiento no se muestran anuncios.
+    </p>
+    <div class="callout">
+      <p>
+        <strong>Importante:</strong> esta versión <strong>no incluye todavía un botón dentro de la
+        app</strong> para volver a abrir el formulario de consentimiento. Para cambiar tu elección
+        puedes usar los mecanismos del sistema que se indican a continuación.
+      </p>
+    </div>
+
+    <h3>Formas de cambiar o limitar la publicidad</h3>
+    <ul>
+      <li><strong>Volver a decidir desde cero:</strong> borra los datos de la app (Ajustes → Aplicaciones → «La Espárrago Rock Radio» → Almacenamiento → <em>Borrar datos</em>) o reinstálala. Al arrancar de nuevo, el formulario de consentimiento se mostrará otra vez si corresponde.</li>
+      <li><strong>Limitar la personalización en Android:</strong> en los ajustes del sistema, dentro de las opciones de Google, abre el apartado de <em>Anuncios</em>; allí puedes eliminar o restablecer el identificador de publicidad, lo que impide su uso para personalizar anuncios.</li>
+      <li><strong>Rechazar en el propio anuncio:</strong> los anuncios de Google incluyen el icono de información (<em>AdChoices</em>), desde el que se accede a las preferencias de anuncios de Google.</li>
+    </ul>
+    <p>
+      Si rechazas o retiras el consentimiento, podrías seguir viendo anuncios, pero no
+      personalizados a partir de esos identificadores, en la medida en que la normativa lo permita.
+    </p>
+  </section>
+
+  <section id="donaciones">
+    <h2>8. Donaciones mediante Ko-fi</h2>
+    <p>
+      En la hoja «Apoya la radio» hay un botón para colaborar con la emisora. Ese botón
+      <strong>abre la página de Ko-fi del titular en tu navegador o en la app de Ko-fi</strong>
+      (<a href="https://ko-fi.com/juanfra1973" target="_blank" rel="noopener noreferrer">ko-fi.com/juanfra1973</a>).
+      La app se limita a lanzar el enlace: no realiza el pago, no conoce su importe y no recibe
+      ningún dato sobre él.
+    </p>
+    <ul>
+      <li>La app <strong>no recoge, no transmite y no almacena datos de pago</strong>: ni tarjetas, ni cuentas de PayPal, ni direcciones de facturación.</li>
+      <li>La donación, si la haces, se realiza íntegramente en Ko-fi, un servicio externo con su propia política de privacidad: <a href="https://ko-fi.com/privacy" target="_blank" rel="noopener noreferrer">ko-fi.com/privacy</a>.</li>
+      <li>Donar es siempre voluntario y no desbloquea funciones, no elimina anuncios ni cambia el funcionamiento de la app.</li>
+    </ul>
+  </section>
+
+  <section id="compartir">
+    <h2>9. Compartir contenidos</h2>
+    <p>
+      La app permite compartir dos cosas: el nombre de la canción que está sonando y la propia
+      aplicación. En ambos casos se abre el <strong>selector de compartir del sistema Android</strong>
+      con un texto sin datos personales (por ejemplo, «<em>Canción</em> de <em>Artista</em> — suena en
+      La Espárrago Rock»).
+    </p>
+    <p>
+      Tú eliges con qué aplicación enviarlo. El titular no interviene en ese envío, no recibe copia
+      y no sabe a quién lo has mandado. El tratamiento posterior depende de la app de destino que
+      elijas.
+    </p>
+  </section>
+
+  <section id="venta">
+    <h2>10. No vendemos ni cedemos tus datos</h2>
+    <p>
+      El titular no vende, alquila ni cede datos personales a terceros con fines comerciales. No hay
+      intermediarios de datos ni corredores de publicidad distintos de Google.
+    </p>
+    <p>
+      Las únicas comunicaciones de datos son las imprescindibles para el servicio que describes esta
+      política: el proveedor de streaming para emitir el audio, las plataformas de portadas para
+      mostrarlas y Google para la publicidad de la versión gratuita. No se prevén transferencias
+      internacionales por parte del titular; Google puede tratar datos fuera del Espacio Económico
+      Europeo amparándose en sus propias garantías (cláusulas contractuales tipo y marcos de
+      adecuación aplicables).
+    </p>
+  </section>
+
+  <section id="base">
+    <h2>11. Base jurídica del tratamiento</h2>
+    <p>Cuando se aplica el Reglamento General de Protección de Datos (RGPD), las bases son:</p>
+    <ul>
+      <li><strong>Consentimiento</strong> (art. 6.1.a): para el uso del identificador de publicidad y la personalización de anuncios, cuando aceptas el formulario de Google.</li>
+      <li><strong>Interés legítimo</strong> (art. 6.1.f): para el funcionamiento técnico de la app, la seguridad, la prevención del fraude publicitario y la comprobación de vigencia de la versión. Se trata de un interés limitado y proporcionado, que no prevalece sobre tus derechos porque apenas implica datos personales.</li>
+      <li><strong>Consentimiento y ejecución de la relación</strong> en el caso de las donaciones: son actos voluntarios que realizas en Ko-fi, bajo la política de ese servicio.</li>
+    </ul>
+    <p>
+      La app no requiere ningún consentimiento para funcionar: puedes escuchar la radio sin aceptar
+      publicidad personalizada.
+    </p>
+  </section>
+
+  <section id="conservacion">
+    <h2>12. Conservación de los datos</h2>
+    <ul>
+      <li><strong>En el dispositivo:</strong> el historial y el tema se conservan hasta que borras los datos de la app o la desinstalas. No existe plazo automático de caducidad.</li>
+      <li><strong>Configuración remota de vigencia (versión «Radio»):</strong> la copia descargada se reemplaza por otra cada 12 horas y se elimina al borrar los datos de la app.</li>
+      <li><strong>Publicidad:</strong> los plazos aplicados por Google figuran en su política de privacidad.</li>
+      <li><strong>Registros del proveedor de streaming:</strong> dependen de dicho proveedor, no de la app.</li>
+    </ul>
+  </section>
+
+  <section id="derechos">
+    <h2>13. Tus derechos</h2>
+    <p>
+      Si resides en la Unión Europea puedes ejercer los derechos de acceso, rectificación, supresión,
+      limitación del tratamiento, oposición y portabilidad, así como retirar en cualquier momento el
+      consentimiento que hayas otorgado, sin que ello afecte a la licitud del tratamiento previo.
+    </p>
+    <p>
+      Ten en cuenta que el titular <strong>no dispone de datos tuyos identificables</strong>: lo que
+      guarda la app está solo en tu móvil y puedes borrarlo tú mismo en cualquier momento. Aun así,
+      puedes escribir a <strong><span>reychango@gmail.com</span></strong> para
+      cualquier consulta o solicitud.
+    </p>
+    <p>
+      Para los tratamientos realizados por Google en el marco de la publicidad, debes dirigirte a
+      Google a través de los canales indicados en su política de privacidad.
+    </p>
+    <h3>Reclamación ante la autoridad de control</h3>
+    <p>
+      Si consideras que el tratamiento de tus datos no se ajusta a la normativa, puedes presentar una
+      reclamación ante la Agencia Española de Protección de Datos
+      (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">www.aepd.es</a>),
+      o ante la autoridad de protección de datos de tu país de residencia en la Unión Europea.
+    </p>
+  </section>
+
+  <section id="menores">
+    <h2>14. Menores de edad</h2>
+    <p>
+      La aplicación no está dirigida a menores de 14 años. No se solicita ningún dato personal y no
+      hay cuentas ni perfiles, por lo que no se recogen conscientemente datos de menores. La
+      publicidad no se configura como dirigida a público infantil.
+    </p>
+    <p>
+      Si eres madre, padre o tutor y crees que un menor ha aportado datos personales, puedes
+      escribir a <span>reychango@gmail.com</span>: al no existir registro de usuarios,
+      lo habitual es que no haya ningún dato que eliminar más allá de los guardados en el propio
+      dispositivo, que se borran como se explica en la sección 4.
+    </p>
+  </section>
+
+  <section id="seguridad">
+    <h2>15. Seguridad</h2>
+    <p>
+      Los datos que guarda la app permanecen en el almacenamiento privado de la aplicación en tu
+      teléfono, al que otras aplicaciones no tienen acceso en condiciones normales de uso.
+    </p>
+    <p>
+      Conviene que sepas dos detalles técnicos, expuestos aquí con transparencia:
+    </p>
+    <ul>
+      <li>El <strong>audio en directo y la consulta de metadatos de la emisora</strong> viajan por HTTP, sin cifrado, desde el servidor del proveedor de streaming. Es una difusión pública de radio: no se transmite información personal más allá del tráfico técnico descrito en la sección 5.</li>
+      <li>Las <strong>búsquedas de portadas</strong> en Deezer y Apple y las <strong>peticiones publicitarias</strong> a Google usan HTTPS.</li>
+    </ul>
+    <p>
+      La app se distribuye como aplicación Android firmada. Instalar versiones desde fuera de una
+      tienda oficial siempre implica un riesgo: descarga los APK solo desde canales del titular.
+    </p>
+  </section>
+
+  <section id="cambios">
+    <h2>16. Cambios en esta política</h2>
+    <p>
+      Esta política puede actualizarse si cambian las funciones de la app, los servicios utilizados o
+      la normativa aplicable. La versión vigente estará siempre publicada en
+      <span>radio-webapp-eight.vercel.app</span>, con su fecha de última actualización en el
+      encabezado.
+    </p>
+    <p>
+      Si un cambio afecta de forma relevante al tratamiento de datos, se indicará en esta misma
+      página y, cuando corresponda, se volverá a solicitar el consentimiento a través del formulario
+      de Google.
+    </p>
+  </section>
+
+  <footer class="doc-foot">
+    <p><strong>La Espárrago Rock · La Espárrago Rock Radio</strong></p>
+    <p>Política de privacidad conjunta para ambas versiones de la aplicación.</p>
+    <p>Última actualización: <span>17 de diciembre de 2026</span> · Contacto: <span>reychango@gmail.com</span></p>
+  </footer>
+
+</div>
+</body>
+</html>
