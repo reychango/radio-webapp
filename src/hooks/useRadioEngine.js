@@ -32,6 +32,9 @@ function clampVolume(value) {
 class RadioEngine {
   constructor(onStatusChange, initialVolume) {
     this.onStatusChange = onStatusChange;
+    // Se registra desde el hook con `setAutoplayBlockedHandler`: así el motor avisa
+    // de que el navegador ha bloqueado la reproducción automática.
+    this.onAutoplayBlocked = null;
     this.status = PLAYER_STATUS.idle;
     this.audio = null;
     this.wantsPlay = false;
@@ -54,6 +57,10 @@ class RadioEngine {
   setVolume(value) {
     this.volume = clampVolume(value);
     if (this.audio) this.audio.volume = this.volume;
+  }
+
+  setAutoplayBlockedHandler(handler) {
+    this.onAutoplayBlocked = typeof handler === 'function' ? handler : null;
   }
 
   buildUrl() {
@@ -176,6 +183,10 @@ class RadioEngine {
           // El navegador exige un gesto del usuario: reintentar en bucle no ayuda.
           // pause() emite `idle`, que el hook traduce a "no está reproduciendo".
           this.pause();
+          // El motor ya no quiere reproducir, así que la intención del hook también
+          // debe olvidarse: si no, el siguiente clic entraría en la rama de pausa y
+          // el oyente no podría volver a intentar reproducir sin recargar.
+          if (this.onAutoplayBlocked) this.onAutoplayBlocked();
           return;
         }
         if (error && error.name === 'AbortError') return;
@@ -281,6 +292,17 @@ export function useRadioEngine() {
         if (nextStatus === PLAYER_STATUS.idle) setIsPlaying(false);
       }, readVolume()),
   );
+
+  // Autoplay bloqueado por el navegador: el motor se ha parado por su cuenta, así que
+  // la intención del usuario debe quedar cancelada. Si no, el siguiente clic entraría
+  // en la rama de pausa y no se reintentaría la reproducción.
+  useEffect(() => {
+    engine.setAutoplayBlockedHandler(() => {
+      intentRef.current = false;
+      setIsPlaying(false);
+    });
+    return () => engine.setAutoplayBlockedHandler(null);
+  }, [engine]);
 
   useEffect(() => {
     const handleOnline = () => engine.setOnline(true);

@@ -11,6 +11,12 @@ const ITUNES_SEARCH = 'https://itunes.apple.com/search';
 const SEARCH_LIMIT = 10;
 const TIMEOUT_MS = 8000;
 
+// Límites de la consulta: evita URLs y búsquedas desmesuradas contra Deezer/iTunes
+// si alguien llama al endpoint con parámetros arbitrarios.
+const MAX_ARTIST_LENGTH = 200;
+const MAX_TITLE_LENGTH = 200;
+const MAX_QUERY_LENGTH = 400;
+
 const MIN_CONTAINMENT_LENGTH = 3;
 const TITLE_TOKEN_COVERAGE_THRESHOLD = 0.75;
 const ARTIST_DICE_THRESHOLD = 0.6;
@@ -200,6 +206,15 @@ export default async function handler(request) {
   const artist = (searchParams.get('artist') || '').trim();
   const title = (searchParams.get('title') || '').trim();
 
+  if (
+    artist.length > MAX_ARTIST_LENGTH ||
+    title.length > MAX_TITLE_LENGTH ||
+    artist.length + title.length > MAX_QUERY_LENGTH
+  ) {
+    return json({ coverUrl: null, error: 'invalid_query' }, 400, 'no-store');
+  }
+
+  // Sin título no hay nada que buscar; el cliente lo trata como "sin carátula".
   if (title === '') {
     return json({ coverUrl: null }, 200, 'no-store');
   }

@@ -42,8 +42,23 @@ export function useNowPlaying() {
     setHistory(next);
   }, []);
 
+  /**
+   * Anula cualquier petición de carátula en curso: incrementa el identificador de
+   * petición (para que su respuesta, si llega tarde, se descarte) y aborta el fetch.
+   */
+  const invalidateCoverRequest = useCallback(() => {
+    coverRequestRef.current += 1;
+    const controller = coverAbortRef.current;
+    coverAbortRef.current = null;
+    if (controller) controller.abort();
+  }, []);
+
   const loadCover = useCallback(
     (target) => {
+      // Al cambiar de tema la petición anterior deja de ser válida, aunque la nueva
+      // carátula esté en caché y no se llegue a pedir nada por red.
+      invalidateCoverRequest();
+
       const cacheKey = `${target.artist}::${target.title}`;
       const cached = coverCache.get(cacheKey);
       if (cached) {
@@ -52,9 +67,7 @@ export function useNowPlaying() {
         return;
       }
 
-      const requestId = coverRequestRef.current + 1;
-      coverRequestRef.current = requestId;
-      if (coverAbortRef.current) coverAbortRef.current.abort();
+      const requestId = coverRequestRef.current;
       const controller = new AbortController();
       coverAbortRef.current = controller;
 
@@ -80,14 +93,36 @@ export function useNowPlaying() {
         .catch(() => {
           // Sin carátula se queda el logo de la emisora.
         })
-        .finally(() => clearTimeout(timeout));
+        .finally(() => {
+          clearTimeout(timeout);
+          if (coverAbortRef.current === controller) coverAbortRef.current = null;
+        });
     },
-    [updateHistoryCover],
+    [invalidateCoverRequest, updateHistoryCover],
   );
+
+  /**
+   * Sin canción en emisión: se vuelve al estado de espera de la UI. El historial se
+   * conserva y la carátula vuelve al logo de la emisora.
+   */
+  const resetCurrent = useCallback(() => {
+    if (songRef.current === null) return;
+    songRef.current = null;
+    setSong(null);
+    invalidateCoverRequest();
+    setCoverUrl(PLACEHOLDER_COVER);
+  }, [invalidateCoverRequest]);
 
   const applySong = useCallback(
     (data) => {
-      if (!data || data.hasSong !== true) return;
+      if (!data || typeof data !== 'object') return;
+      // Respuesta válida sin canción: la emisora no está emitiendo metadatos.
+      // Se distingue del fallo de red, que se ignora para conservar lo mostrado.
+      if (data.hasSong === false) {
+        resetCurrent();
+        return;
+      }
+      if (data.hasSong !== true) return;
       if (typeof data.title !== 'string' || data.title.trim() === '') return;
 
       const artist =
@@ -115,7 +150,7 @@ export function useNowPlaying() {
 
       loadCover(next);
     },
-    [loadCover],
+    [loadCover, resetCurrent],
   );
 
   useEffect(() => {
