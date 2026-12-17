@@ -58,7 +58,7 @@ export default async function handler(request) {
   try {
     upstream = await fetch(STATS_URL, {
       headers: {
-        'User-Agent': 'LaEsparragoRockWeb/1.0 (+https://radio-webapp-eight.vercel.app)',
+        'User-Agent': 'LaEsparragoRockWeb/1.0 (+https://laesparragorock.vercel.app)',
         Accept: 'application/json, text/plain, */*',
       },
       signal: AbortSignal.timeout(TIMEOUT_MS),

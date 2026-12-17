@@ -4,9 +4,9 @@ Reproductor web de **La Espárrago Rock Radio**, la emisora de rock en directo 2
 Es la versión para navegador de la app Android ([repositorio](https://github.com/reychango/laesparragorock)),
 con la misma paleta, los mismos textos de estado y las mismas reglas de metadatos y carátulas.
 
-- Producción: <https://radio-webapp-eight.vercel.app>
+- Producción: <https://laesparragorock.vercel.app>
 - App Android (APK): <https://github.com/reychango/laesparragorock/releases/latest/download/app-ads-release.apk>
-- Política de privacidad: <https://radio-webapp-eight.vercel.app/privacidad/>
+- Política de privacidad: <https://laesparragorock.vercel.app/privacidad/>
 - Apoyo al proyecto: <https://ko-fi.com/juanfra1973>
 
 La web **no tiene anuncios, ni cuentas, ni registro, ni caducidad**.
@@ -132,5 +132,5 @@ entorno; basta con que `npm run build` termine sin errores.
 
 - App Android y APK: <https://github.com/reychango/laesparragorock>
 - Ko-fi: <https://ko-fi.com/juanfra1973>
-- Privacidad: <https://radio-webapp-eight.vercel.app/privacidad/>
+- Privacidad: <https://laesparragorock.vercel.app/privacidad/>
 - Amigos: [reychango.es](https://www.reychango.es) · [huetortajar.com](https://www.huetortajar.com)

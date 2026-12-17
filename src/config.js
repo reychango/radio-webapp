@@ -13,7 +13,7 @@ export const PLACEHOLDER_TITLE = 'Sintonizando…';
 export const STATION_NAME = 'La Espárrago Rock';
 export const STATION_FULL_NAME = 'La Espárrago Rock Radio';
 
-export const SITE_URL = 'https://radio-webapp-eight.vercel.app';
+export const SITE_URL = 'https://laesparragorock.vercel.app';
 export const KO_FI_URL = 'https://ko-fi.com/juanfra1973';
 export const APK_URL =
   'https://github.com/reychango/laesparragorock/releases/latest/download/app-ads-release.apk';

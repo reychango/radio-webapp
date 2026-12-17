@@ -24,7 +24,7 @@ export default defineConfig({
       },
       // /api/cover solo existe como función edge: en local se usa el despliegue real.
       '/api/cover': {
-        target: 'https://radio-webapp-eight.vercel.app',
+        target: 'https://laesparragorock.vercel.app',
         changeOrigin: true,
       },
     },
